@@ -2,8 +2,7 @@
 
 |  详情   | 解决方式              |
 |  ----  | ----                 |
-| 在渲染图形后再划线画不出来  | 暂无 |
-| 使用Line控件后会渲染出错  | 暂无 |
+| 使用渲染器的cliprect功能后渲染图形出错  | 暂无 |
 |        |       |  
 
 ## 代码例子  
@@ -11,16 +10,22 @@
 渲染图形出错示例
 
 ```cpp
-auto &btn = win.add<Button>("HelloWorld");
-auto &btn2 = win.add<Button>("HelloWorld");
-//这样第二个按钮的背景和边框渲染不出来
+auto cliprect = render.get_cliprect();
+render.set_cliprect(rect);
+
+//渲染中
+
+render.set_cliprect(cliprect);
+
+//这边画rect铁定出错
+
 ```  
 
-Line控件同理
+只好暂时在使用cliprect前后分别save和restore去保护上下文
 
 ### 去做
 
-在每个控件渲染结束后加入  
+找到cliprect方法出错的具体原因
 
 ```cpp
 #ifndef NDEBUG
