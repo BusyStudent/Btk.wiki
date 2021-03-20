@@ -3,7 +3,7 @@
 |  详情   | 解决方式              |
 |  ----  | ----                 |
 | 使用渲染器的cliprect功能后渲染图形出错  | 暂无 |
-|        |       |  
+| 在Windows上IME窗口调不出来 应该是SDL的锅| 暂无|  
 
 ## 代码例子  
 
@@ -25,7 +25,8 @@ render.set_cliprect(cliprect);
 
 ### 去做
 
-找到cliprect方法出错的具体原因
+找到cliprect方法出错的具体原因  
+在Windows上自己实现IME的逻辑  
 
 ```cpp
 #ifndef NDEBUG
